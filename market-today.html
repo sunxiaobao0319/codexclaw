@@ -403,6 +403,106 @@
       line-height: 1.65;
     }
 
+    .wide {
+      margin-top: 18px;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .quote {
+      min-height: 134px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-2);
+    }
+
+    .quote small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .quote b {
+      display: block;
+      margin: 8px 0 4px;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .quote .down {
+      color: var(--red);
+    }
+
+    .quote .up {
+      color: var(--green);
+    }
+
+    .signal {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .stat-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--line);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .advice-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .advice {
+      padding: 14px;
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      background: rgba(246, 200, 95, 0.08);
+    }
+
+    .advice b {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .advice p {
+      margin: 0;
+      color: #d8d5ce;
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
     footer {
       display: flex;
       justify-content: space-between;
@@ -423,8 +523,12 @@
     }
 
     @media (max-width: 920px) {
-      .hero, .grid, .brief {
+      .hero, .grid, .brief, .signal {
         grid-template-columns: 1fr;
+      }
+
+      .quote-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .headline {
@@ -448,6 +552,10 @@
       }
 
       .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-grid, .stat-board {
         grid-template-columns: 1fr;
       }
 
@@ -554,9 +662,49 @@
       <article class="panel"><span class="number">3</span><p>财报季前，AI链条的估值容错率下降。短线行情会更依赖业绩和指引，而不是叙事本身。</p></article>
     </section>
 
+    <section class="panel wide" aria-label="稀有金属与持仓策略">
+      <div class="section-title">
+        <div>
+          <h2>稀有金属联动：美股没有给A股继续追高的强确认</h2>
+          <p class="caption">美东时间6月23日13:22盘中报价显示，稀土与关键矿产相关美股普遍转弱，说明隔夜外盘对金钼股份的情绪加分有限。</p>
+        </div>
+      </div>
+      <div class="quote-grid">
+        <div class="quote"><small>MP Materials · 稀土矿与磁材链</small><b class="down">$60.19</b><small>盘中 -0.17%，日内区间 $57.01-$60.82</small></div>
+        <div class="quote"><small>USA Rare Earth · 美国稀土永磁</small><b class="down">$23.70</b><small>盘中 -1.74%，日内区间 $22.23-$25.05</small></div>
+        <div class="quote"><small>Energy Fuels · 铀、钒、稀土加工</small><b class="down">$15.89</b><small>盘中 -1.46%，成交活跃但偏弱</small></div>
+        <div class="quote"><small>金钼股份 · 钼矿与钼化工</small><b class="down">27.80元</b><small>6月23日 -8.76%，高开低走放量</small></div>
+      </div>
+    </section>
+
+    <section class="signal" aria-label="金钼股份明日策略">
+      <article class="panel">
+        <h2>金钼股份今日走势复盘</h2>
+        <p class="caption">601958在6月22日涨停后，6月23日开盘继续冲高，但全天留下明显上影和实体阴线。</p>
+        <div class="stat-board">
+          <div class="stat"><span>前收</span><strong>30.47元</strong></div>
+          <div class="stat"><span>收盘/最新</span><strong>27.80元</strong></div>
+          <div class="stat"><span>涨跌幅</span><strong style="color: var(--red);">-8.76%</strong></div>
+          <div class="stat"><span>振幅</span><strong>13.75%</strong></div>
+          <div class="stat"><span>最高/最低</span><strong>31.61 / 27.42</strong></div>
+          <div class="stat"><span>成交额</span><strong>60.85亿元</strong></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>2026年6月24日A股开盘前建议</h2>
+        <p class="caption">你已经持有，明早更适合做仓位管理。以下是交易计划，不构成投资建议。</p>
+        <div class="advice-list">
+          <div class="advice"><b>强势开盘：高开但不能快速站回30.47元</b><p>不建议追加仓。若冲高量能跟不上，优先把仓位降到舒服水平，避免再次高开低走。</p></div>
+          <div class="advice"><b>中性开盘：围绕27.8元到28.8元震荡</b><p>先看前30分钟是否缩量止跌。能守住27.42元且分时低点抬高，可以继续观察；反抽到29.5元附近但无量，适合减仓。</p></div>
+          <div class="advice"><b>弱势开盘：跌破27.42元</b><p>把它当作短线破位信号。若你的持仓是短线，建议先控风险；只有重新收回28元上方并放量，才考虑把仓位补回来。</p></div>
+        </div>
+      </article>
+    </section>
+
     <footer>
-      <div>数据口径：公开媒体盘中报道，主要引用截至美东时间6月23日盘中信息；实时价格会继续变化。</div>
-      <div>来源：<a href="https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-sell-off-oil-prices-us-waiving-oil-sanctions-iran">MarketWatch</a> · <a href="https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-micron-nvidia-sandisk/">Investor's Business Daily</a> · <a href="https://timesofindia.indiatimes.com/business/international-business/wall-street-today-us-stocks-slide-as-it-sell-off-deepens-nasdaq-trims-over-2-dow-jones-falls-750-points/articleshow/131939973.cms">Times of India</a></div>
+      <div>数据口径：公开媒体盘中报道，主要引用截至美东时间6月23日盘中信息；金钼股份为北京时间6月23日日线行情。实时价格会继续变化。</div>
+      <div>来源：<a href="https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-sell-off-oil-prices-us-waiving-oil-sanctions-iran">MarketWatch</a> · <a href="https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-micron-nvidia-sandisk/">Investor's Business Daily</a> · <a href="https://www.nasdaq.com/market-activity/stocks/mp">Nasdaq MP</a> · <a href="https://www.nasdaq.com/market-activity/stocks/usar">Nasdaq USAR</a> · <a href="https://www.nasdaq.com/market-activity/stocks/uuuu">Nasdaq UUUU</a> · <a href="https://quote.eastmoney.com/sh601958.html">东方财富601958</a></div>
     </footer>
   </main>
 </body>
