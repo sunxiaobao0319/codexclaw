@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美股今日行情 | 2026-06-23</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --panel: #181b20;
+      --panel-2: #20242a;
+      --ink: #f4f0e8;
+      --muted: #a8abb2;
+      --line: rgba(255, 255, 255, 0.12);
+      --red: #ff5f6d;
+      --green: #3ee28f;
+      --amber: #f6c85f;
+      --cyan: #57d6ff;
+      --violet: #b088ff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(130deg, rgba(255, 95, 109, 0.12), transparent 26%),
+        linear-gradient(300deg, rgba(62, 226, 143, 0.10), transparent 30%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 30px 0 44px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(145deg, #242933, #121419);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .headline {
+      min-height: 390px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 0 0, rgba(87, 214, 255, 0.13), transparent 28%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .headline::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -22% 26%;
+      height: 180px;
+      background:
+        linear-gradient(90deg, transparent 0 8%, rgba(255, 255, 255, 0.14) 8% 9%, transparent 9% 18%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent);
+      transform: skewY(-8deg);
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 6px rgba(255, 95, 109, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 22px 0 0;
+      max-width: 680px;
+      color: #d4d2cd;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tile, .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(24, 27, 32, 0.88);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.22);
+    }
+
+    .tile {
+      min-height: 188px;
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .tile header, .section-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .name {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .value {
+      margin-top: 7px;
+      font-size: 30px;
+      font-weight: 820;
+    }
+
+    .change {
+      min-width: 72px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      background: rgba(255, 95, 109, 0.14);
+      color: var(--red);
+    }
+
+    .change.flat {
+      background: rgba(246, 200, 95, 0.15);
+      color: var(--amber);
+    }
+
+    .spark {
+      width: 100%;
+      height: 54px;
+      margin-top: 14px;
+    }
+
+    .spark path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .caption {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .bars {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 54px;
+      gap: 12px;
+      align-items: center;
+      color: #d9d7d2;
+      font-size: 14px;
+    }
+
+    .track {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--red), #ff9c7a);
+      width: var(--w);
+    }
+
+    .fill.green {
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+    }
+
+    .movers {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .mover {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-2);
+    }
+
+    .ticker {
+      width: 46px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 850;
+      font-size: 12px;
+    }
+
+    .mover strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .mover span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .tag {
+      font-weight: 850;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    .tag.up {
+      color: var(--green);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+      padding-left: 20px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: linear-gradient(var(--red), var(--amber), var(--green));
+      opacity: 0.76;
+    }
+
+    .event {
+      position: relative;
+      padding: 14px 14px 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 5px rgba(246, 200, 95, 0.16);
+    }
+
+    .event b {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .event p {
+      margin: 0;
+      color: #d0cec8;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .brief {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .brief .panel {
+      min-height: 180px;
+    }
+
+    .number {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      color: #101216;
+      background: var(--amber);
+      font-weight: 900;
+    }
+
+    .brief p {
+      margin: 0;
+      color: #d8d5ce;
+      line-height: 1.65;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #d7f3ff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(215, 243, 255, 0.35);
+    }
+
+    @media (max-width: 920px) {
+      .hero, .grid, .brief {
+        grid-template-columns: 1fr;
+      }
+
+      .headline {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 620px) {
+      main {
+        width: min(100% - 24px, 1180px);
+        padding-top: 18px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .headline, .panel {
+        padding: 20px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .bar-row {
+        grid-template-columns: 74px 1fr 48px;
+        font-size: 13px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">US</span> Market Pulse Daily</div>
+      <div>2026年6月23日美股盘中快照 · 北京时间6月24日整理</div>
+    </div>
+
+    <section class="hero" aria-label="今日行情摘要">
+      <div class="headline">
+        <div class="eyebrow"><span class="dot"></span>Tech-led selloff</div>
+        <h1>科技股降温，市场从急跌里找支撑。</h1>
+        <p class="lead">今日美股主线很清楚：全球科技股抛售传导到纳指和标普，AI、芯片和高估值成长股承压；道指相对抗跌，微软和亚马逊等权重股的反弹让指数脱离盘中低位。</p>
+      </div>
+
+      <div class="metrics" aria-label="主要指数表现">
+        <article class="tile">
+          <header><div><div class="name">Nasdaq Composite</div><div class="value">-1.9%</div></div><div class="change">领跌</div></header>
+          <svg class="spark" viewBox="0 0 220 64" role="img" aria-label="纳指盘中下跌走势"><path d="M4 12 C32 10, 42 22, 64 20 S102 16, 122 31 S158 52, 184 49 S205 42, 216 44"/></svg>
+        </article>
+        <article class="tile">
+          <header><div><div class="name">S&P 500</div><div class="value">-1.3%</div></div><div class="change">承压</div></header>
+          <svg class="spark" viewBox="0 0 220 64" role="img" aria-label="标普500盘中下跌走势"><path d="M5 17 C36 15, 54 24, 78 23 S119 31, 137 39 S172 50, 196 44 S207 40, 216 41"/></svg>
+        </article>
+        <article class="tile">
+          <header><div><div class="name">Dow Jones</div><div class="value">接近平盘</div></div><div class="change flat">抗跌</div></header>
+          <svg class="spark" viewBox="0 0 220 64" role="img" aria-label="道指震荡走势"><path d="M5 35 C27 24, 50 37, 72 31 S112 25, 136 34 S173 41, 194 34 S209 30, 216 33"/></svg>
+        </article>
+        <article class="tile">
+          <header><div><div class="name">Russell 2000</div><div class="value">-0.8%</div></div><div class="change">偏弱</div></header>
+          <svg class="spark" viewBox="0 0 220 64" role="img" aria-label="罗素2000盘中走弱"><path d="M4 20 C26 18, 47 24, 66 23 S105 28, 130 35 S170 46, 191 43 S206 37, 216 38"/></svg>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="板块与个股">
+      <article class="panel">
+        <div class="section-title">
+          <div>
+            <h2>板块温度</h2>
+            <p class="caption">红色越长，说明今日拖累越明显；绿色代表相对强势或避险修复。</p>
+          </div>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>半导体</span><div class="track"><div class="fill" style="--w: 92%"></div></div><b>-</b></div>
+          <div class="bar-row"><span>AI成长</span><div class="track"><div class="fill" style="--w: 84%"></div></div><b>-</b></div>
+          <div class="bar-row"><span>软件云</span><div class="track"><div class="fill" style="--w: 55%"></div></div><b>-</b></div>
+          <div class="bar-row"><span>工业蓝筹</span><div class="track"><div class="fill green" style="--w: 38%"></div></div><b>+</b></div>
+          <div class="bar-row"><span>量子计算</span><div class="track"><div class="fill green" style="--w: 70%"></div></div><b>+</b></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>焦点个股</h2>
+        <p class="caption">今日不是全面崩盘，更像拥挤交易里的快速换手。</p>
+        <div class="movers">
+          <div class="mover"><div class="ticker">MU</div><div><strong>Micron</strong><span>财报前遭抛售，拖累存储和芯片情绪。</span></div><div class="tag">约-9%</div></div>
+          <div class="mover"><div class="ticker">SNDK</div><div><strong>Sandisk</strong><span>此前强势股回撤，高位获利盘释放。</span></div><div class="tag">近-12%</div></div>
+          <div class="mover"><div class="ticker">TSLA</div><div><strong>Tesla</strong><span>成长股压力扩散，盘中跌幅超过4%。</span></div><div class="tag">逾-4%</div></div>
+          <div class="mover"><div class="ticker">IBM</div><div><strong>IBM</strong><span>量子计算与网络安全政策催化，逆势走强。</span></div><div class="tag up">约+5%</div></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="行情逻辑">
+      <article class="panel">
+        <h2>今日交易线索</h2>
+        <p class="caption">按时间与因果关系梳理，不作为投资建议。</p>
+        <div class="timeline">
+          <div class="event"><b>隔夜冲击</b><p>韩国股市科技链大跌，SK海力士等AI芯片相关股票重挫，风险偏好先被打断。</p></div>
+          <div class="event"><b>美股开盘</b><p>纳指一度跌超2%，道指也曾大幅走低，资金从拥挤的AI赢家股里撤出。</p></div>
+          <div class="event"><b>盘中修复</b><p>微软、亚马逊等大型科技股上行，帮助标普和纳指从日内低位回升。</p></div>
+          <div class="event"><b>宏观背景</b><p>PMI数据好于预期，经济韧性仍在；这同时也让市场重新思考降息节奏。</p></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>一句话判断</h2>
+        <p class="caption">今天的市场关键词不是恐慌，而是“拥挤交易降温”。</p>
+        <div class="timeline">
+          <div class="event"><b>趋势</b><p>纳指测试短期均线，技术面进入防守观察区。</p></div>
+          <div class="event"><b>资金</b><p>从半导体、AI硬件向蓝筹、政策催化方向短暂切换。</p></div>
+          <div class="event"><b>风险</b><p>若Micron财报或指引不及预期，芯片链可能继续承压。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="brief" aria-label="投资者关注点">
+      <article class="panel"><span class="number">1</span><p>观察纳指能否守住50日均线附近区域。守住是震荡消化，失守则容易引发更多趋势资金减仓。</p></article>
+      <article class="panel"><span class="number">2</span><p>别只看指数。道指抗跌说明市场并非全面撤退，结构性轮动比单日涨跌更重要。</p></article>
+      <article class="panel"><span class="number">3</span><p>财报季前，AI链条的估值容错率下降。短线行情会更依赖业绩和指引，而不是叙事本身。</p></article>
+    </section>
+
+    <footer>
+      <div>数据口径：公开媒体盘中报道，主要引用截至美东时间6月23日盘中信息；实时价格会继续变化。</div>
+      <div>来源：<a href="https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-sell-off-oil-prices-us-waiving-oil-sanctions-iran">MarketWatch</a> · <a href="https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-micron-nvidia-sandisk/">Investor's Business Daily</a> · <a href="https://timesofindia.indiatimes.com/business/international-business/wall-street-today-us-stocks-slide-as-it-sell-off-deepens-nasdaq-trims-over-2-dow-jones-falls-750-points/articleshow/131939973.cms">Times of India</a></div>
+    </footer>
+  </main>
+</body>
+</html>
